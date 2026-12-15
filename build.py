@@ -8,7 +8,7 @@ from PIL import Image, ImageOps
 BASE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(BASE, '素材')
 FIG = os.path.join(BASE, '図')
-NAME = 'PSA検品マニュアル_第52版案_20261215'
+NAME = 'PSA検品マニュアル_第53版案_20261215'
 
 # ---------- 判定例(素材ドライブの判定別フォルダ 22個) ----------
 # (フォルダ, 判定, 価格帯, カード, 鑑定番号, メモ)
@@ -354,7 +354,7 @@ def content(imgs, tk):
     p = lambda t: B.append(('p', t)); ul = lambda l: B.append(('ul', l)); ol = lambda l: B.append(('ol', l))
     tb = lambda h, r, w=None: B.append(('table', h, r, w))
 
-    B.append(('title', 'PSA検品 業務フローマニュアル 第52版(案)'))
+    B.append(('title', 'PSA検品 業務フローマニュアル 第53版(案)'))
     B.append(('meta', '2026年12月15日 作成 / 対象: PSA10 鑑定品を検品する人'))
     p('1枚ずつ、手順0〜6 の順に見て、最後に判定します。迷いや NG が見つかっても、箇所と理由を残して最後まで見ます。'
       '照合が合わない・終わらない品は、ほかに NG があっても保留。それ以外は、確かな NG があれば NG。鑑定番号が 59,999,999 以下の品(旧PSAラベル)は NG。')
@@ -689,6 +689,7 @@ def content(imgs, tk):
     p('第39版(案) 2026年12月15日: 資料の最後に「追加の写真」5 枚を足した(裏面のふち・角に赤丸がある写真 4 枚と、ラベルの所に黒い線が見える写真 1 枚。判定は未確認)。判定の基準と、例1〜22 は変えていない。')
     p('第40版(案) 2026年12月15日: 手順の中の写真の見出しの下に、その種類の欠点を単価帯ごとに見た小さい表を足した(同じ欠点でも単価帯で OK・NG が変わるため)。判定の基準そのものと、例1〜22 の当時の判定は変えていない。')
     p('第41版(案) 2026年12月15日: 写真の載せ方をそろえた。手順の中の写真は1つの例を1ページに収め、左に全体、右に該当箇所のまわりを広めに拡大した写真を並べた(これまでは赤枠の中だけの拡大だった)。追加の写真の拡大も範囲を広げた。判定の基準は変えていない。')
+    p('第53版(案) 2026年12月15日: 早見表で、単価帯ごとの厳しさの表をいちばん上に移した。本文と判定の基準は変えていない。')
     p('第52版(案) 2026年12月15日: 追加の写真の判定を入れた。追加2 は白かけで NG、追加5 はケース傷で NG(2026年12月15日 に確認)。追加1・3・4 は載せないことにして外した。判定の基準は変えていない。')
     p('第51版(案) 2026年12月15日: 「カッティング」の説明を直した。カッティングは、カードを切って小さくしたもののことで、裁断の荒れのことではない(第48〜50版の「裁断の荒れ」という説明は誤り)。'
       '基準の表・早見表の行の名前、例10、手順2 の注意書き、用語を直した。全単価帯で NG という判定は変えていない。'
@@ -770,7 +771,7 @@ table.bd { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin: 0 0
 table.bd th, table.bd td { border: 1px solid #999; padding: 0.6mm 1.5mm; text-align: center; }
 table.bd th { background: #eee; font-weight: 600; } table.bd td.k { text-align: left; font-weight: 600; }
 table.bd td.x { color: #c62828; font-weight: 600; } table.bd td.o { color: #1a7f37; font-weight: 600; }
-.bdn { font-size: 8.5pt; color: #333; margin: 0 0 1.5mm; }
+.bdn { font-size: 9.5pt; color: #333; margin: 0 0 1.5mm; }
 .mkh { font-weight: 600; font-size: 11.5pt; margin-bottom: 1.5mm; }
 .mkh .badge { margin-right: 2mm; } .mkn { font-weight: 400; font-size: 8.5pt; color: #555; margin-left: 3mm; }
 .mki { display: flex; gap: 3mm; }
@@ -781,7 +782,7 @@ table.bd td.x { color: #c62828; font-weight: 600; } table.bd td.o { color: #1a7f
 .cmpi.n4 figure, .cmpi.n4 img { width: 65mm; }
 .cmpi.n3 figure, .cmpi.n3 img { width: 79mm; }
 
-.cmpi figcaption { font-size: 8pt; line-height: 1.35; color: #333; margin-top: 1mm; }
+.cmpi figcaption { font-size: 9pt; line-height: 1.35; color: #333; margin-top: 1mm; }
 .cmp .badge.ok ~ * {} 
 .mki img { width: 80mm; height: 100mm; object-fit: contain; background: #f2f2f2; border: 1px solid #bbb; }
 .mki img + img { width: 98mm; }
@@ -790,14 +791,14 @@ table.bd td.x { color: #c62828; font-weight: 600; } table.bd td.o { color: #1a7f
 .donh { display: flex; gap: 3mm; align-items: flex-start; margin-bottom: 2mm; }
 .dth { margin: 0; width: 21mm; flex: none; } .dth img, .dno { width: 21mm; height: auto; display: block; border: 1px solid #bbb; box-sizing: border-box; } .dno { height: 28mm; }
 .dth.on img { border: 2.5px solid #c62828; }
-.dno { background: #f2f2f2; color: #777; font-size: 7.5pt; text-align: center; line-height: 28mm; }
-.dth figcaption { font-size: 7.5pt; line-height: 1.3; color: #222; margin-top: 0.8mm; }
+.dno { background: #f2f2f2; color: #777; font-size: 8.5pt; text-align: center; line-height: 28mm; }
+.dth figcaption { font-size: 8.5pt; line-height: 1.3; color: #222; margin-top: 0.8mm; }
 .dhr { flex: 1; min-width: 0; }
-.dhr table.bd { font-size: 7.8pt; } .dhr table.bd th, .dhr table.bd td { padding: 0.5mm 1mm; }
+.dhr table.bd { font-size: 9pt; } .dhr table.bd th, .dhr table.bd td { padding: 0.5mm 1mm; }
 .dmain { display: block; max-width: 100%; max-height: 172mm; margin: 0 auto 1.5mm; border: 1px solid #bbb; }
-table.matrix.compact { font-size: 7.8pt; line-height: 1.3; margin: 1mm 0; }
+table.matrix.compact { font-size: 8.6pt; line-height: 1.25; margin: 1mm 0; }
 table.matrix.compact th, table.matrix.compact td { padding: 0.45mm 1.2mm; }
-table.matrix { font-size: 8.5pt; line-height: 1.45; }
+table.matrix { font-size: 9.5pt; line-height: 1.45; }
 table.matrix th, table.matrix td { text-align: center; vertical-align: middle; word-break: normal; }
 table.matrix td.k { text-align: left; font-weight: 600; }
 table.matrix td.x { background: #f6d5d5; color: #a11; font-weight: 600; }
@@ -819,7 +820,7 @@ def bd_html(v, e):
 
 def to_html(B):
     e = html.escape
-    o = [f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>PSA検品 業務フローマニュアル 第52版(案)</title><style>{CSS}</style></head><body>']
+    o = [f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>PSA検品 業務フローマニュアル 第53版(案)</title><style>{CSS}</style></head><body>']
     for b in B:
         k = b[0]
         if k == 'title': o.append(f'<div class="title">{e(b[1])}</div>')
@@ -840,7 +841,7 @@ def to_html(B):
             o.append(f'<table class="matrix{" compact" if len(rows) > 12 else ""}"><colgroup><col style="width:15%"><col style="width:10%">' + '<col style="width:25%">' * 3 + '</colgroup><tr>' +
                      ''.join(f'<th>{e(x)}</th>' for x in h) + '</tr>' +
                      ''.join('<tr>' + ''.join(f'<td class="{"k" if i == 0 else "x" if c == "NG" else "a o" if c == "OK" else "d" if i == 1 else "a"}">{e(c)}</td>' for i, c in enumerate(r)) + '</tr>' for r in rows) + '</table>')
-        elif k == 'cat': o.append(f'<h1 class="cat">{e(b[1])}</h1>')
+        elif k == 'cat': o.append(f'<h1 class="cat"{" style=" + chr(34) + "break-before: auto; margin-top: 9mm" + chr(34) if len(b) > 2 and b[2] else ""}>{e(b[1])}</h1>')
         elif k == 'mk':
             _, i, j, what, c, z, bd = b
             rel = lambda f: e(relp(f))
@@ -1029,10 +1030,98 @@ if __name__ == '__main__':
         NAME += '_公開用'
         DROP = ('追加の写真', '追加1', '追加2', '追加5')
         B = [_fx(b, [('白かけと点かけの見比べ、追加の写真、後ろの資料は', '白かけと点かけの見比べと後ろの資料は')], DROP) for b in B if not (len(b) > 1 and b[0] in ('p', 'note') and any(k in str(b[1]) for k in DROP))]
-    open(os.path.join(BASE, NAME + '.html'), 'w', encoding='utf-8').write(to_html(B))
-    to_docx(B, os.path.join(BASE, NAME + '.docx'))
-    S = [('title', 'PSA10 検品 早見表(第52版案)'), ('meta', '2026年12月15日 / くわしい手順と写真は「PSA検品 業務フローマニュアル」'),
-         ('p', '先に確かめる: PSA10 でない、表示や柄がリストと合わない、照合を終えられない → ほかに NG があっても保留。鑑定番号 59,999,999 以下は NG。手順6 まで続け、理由と欠点を付箋と写真で残す。単価帯は、5万円ちょうどが「5万円以下」、50万円ちょうどが「50万円以上」。ケース傷・汚れは 5mm ちょうど、ホロかけ・ホロ抜けは 3mm ちょうどから NG。上の行の「※顔回りNG」も確かめる。ゴミ・ホロ・ケース傷と汚れは、離れた2行を両方見る。')] + content.sheet
-    hs = to_html(S).replace('<title>PSA検品 業務フローマニュアル 第52版(案)</title>', '<title>PSA10 検品 早見表</title>').replace('</style>', ' body { font-size: 7.9pt; line-height: 1.27; } td, th { padding-top: 0.5mm !important; padding-bottom: 0.5mm !important; } li { margin: 0.3mm 0; } h1.t, .title { font-size: 15pt !important; margin-bottom: 1mm !important; } table.matrix.compact { font-size: 7.2pt; } table.matrix.compact th, table.matrix.compact td { padding: 0.6mm 1mm; } p { margin: 1mm 0; } ol, ul { margin: 1mm 0; } table { margin: 1mm 0; }</style>')
+    # ---------- 人が読む本編(短い版) ----------
+    # 2026年12月15日 の指示: マニュアルは情報を増やしすぎない。細かい文はノイズなので、消すか簡潔にまとめる。
+    # 巻末の資料(過去の判定例の全写真・用語・未決・改訂の記録)は本編に入れない。要るものは各手順の中に入れる。
+    # 細かい条件と経緯は、content() の中の文と 決定事項.md に残す(AI と、基準を直す人が読む)。
+    LEAN_DO = {
+        0: ['PSA10 かを確かめる。', 'カード名・型番・鑑定番号を、リストやシステムの表示と突き合わせる。', 'その品の単価帯(表のどの列か)を確かめる。'],
+        1: ['ふつうの光で、正面から全体とケースの内枠を見る。', 'モヤ、ピクセル(点状の跡)、ケースの中のゴミ・汚れを拾う。'],
+        2: ['表・裏・四隅・縁を、角度を変えて見る。', '下の表を上から順に確かめる。'],
+        3: ['表に光の帯を動かして、傷や汚れを探す。裏も同じように見る。', 'ラベルの上、ラベルとカードの間も見る。', '傷や汚れの長さは定規で測る。'],
+        4: ['指で軽くなぞり、欠けや引っかかりを確かめる。', '側面からも見て、割れや開きを確かめる。'],
+        5: ['ゴミ・毛・繊維、インクド(後から付けた色)、見えにくい白かけを探す。'],
+        6: ['ブラックライトを消し、ふつうの光に戻す。', '日焼け、色の違和感、細かいケース傷を、もう一度全体で見る。'],
+    }
+    LEAN_NOTE = {
+        0: ['PSA10 でない・表示や柄が合わない・番号が読めない・リストに品がない → 保留(ほかに NG があっても)。',
+            'マスターボールミラーとして扱う品は、実物の柄もマスターボールか確かめる。',
+            '照合に問題がなく、鑑定番号が 59,999,999 以下 → NG。',
+            '5万円ちょうどは「5万円以下」、50万円ちょうどは「50万円以上」。'],
+        1: ['傷・汚れは 5mm ちょうどから NG。同じ傷・汚れは、手順3 と合わせて1回だけ数える。',
+            '5mm 未満の汚れに「目立たない傷1点まで」を使うかで判定が変わるときは保留。',
+            'ゴミか印刷か、またはゴミがケースの内側か外側か分からないときは保留。',
+            'ピクセルは点数を数える。印刷の黒点・白点は、手順2 のインク飛びで数える。',
+            'モヤは例1・4・5 と見比べる。決められなければ保留。'],
+        2: ['白かけは NG。点のように小さい「微細な点かけ」だけは、数にかかわらず OK。例6〜9(NG)と例15・16(OK)で見比べる。',
+            'めくれは NG(例12)。カードの欠けは大きさで見る。例11 ほどの欠けは NG。それより小さい欠けの許容範囲は未決。迷えば保留。',
+            'カッティング(カードを切って小さくしたもの)は NG(例10)。',
+            'インク飛びは目立つ点だけ数える。5万円超で顔回り NG になるのは、数える点だけ。数えない点は重複にも含めない。数える黒点と白点が両方あれば、別の2種類で NG。印刷の点はピクセルに数えない。',
+            '数えるか迷う点は、まとめて確かめる。数えるかどうかで判定が変わるなら保留。変わらなければ、その迷いは除く。',
+            '目立たない点の目安(案)は、ふつうに見て気づかない点。',
+            '何の欠点か見分けられないものは保留。'],
+        3: ['5mm ちょうどから NG。5mm 未満でも、目立つ傷は NG。', '表と裏の傷は合わせて数える。同じ傷は1回だけ数える。', '5mm 未満の汚れに「目立たない傷1点まで」を使うかで判定が変わるときは保留。', '自分で磨かない。いまの状態で判定する。'],
+        4: ['割れ・欠けがはっきりしていれば NG。言い切れなければ保留。', '圧着痕(側面の継ぎ目の白っぽい跡)は、過度に目立てば NG。'],
+        5: ['インクド(着色)と判定したものは NG。疑いどまりは保留。', '異物か印刷か分からなければ保留。',
+            '手順5 で初めて見つけた箇所だけを、それまでの数に足す。同じ箇所は1回だけ数える。ゴミ・毛・繊維は手順1、白かけ・微細な点かけは手順2 の表と写真で判定し直す。'],
+        6: ['日焼けは、同じカードと同じ照明・角度で見比べる。見比べる品がなく、疑わしければ保留。',
+            '新しく見つけたケース傷も定規で測る。手順1・3・6 の傷を表裏合わせて数え、同じ傷は1回として、手順3 の表で判定し直す。研磨の跡か傷かで判定が変わるときは保留。'],
+    }
+    sec, cur = {}, None
+    for b in B:
+        if b[0] == 'cat': cur = b[1]; sec[cur] = []
+        elif cur: sec[cur].append(b)
+    def _sec(prefix): return next((v for k_, v in sec.items() if k_.startswith(prefix)), [])
+    _add = [b for b in _sec('資料: 追加の写真') if b[0] == 'cmp']  # 社内向けだけ。追加2(白かけ)は手順2、追加5(ケース傷)は手順3 に入れる
+    L = [B[0], B[1], ('p', '1枚ずつ、手順0〜6 の順に見て、最後に判定します。NG や迷いが見つかっても、場所と理由を残して最後まで見ます。'), B[4], ('pb',),
+         ('h1', '判定の基準'),
+         ('p', '単価帯ごとの厳しさ(決める順の最後に、目立ち方だけで迷うときに使う。「迷ったとき」は案)'), content.sheet[2],
+         ('p', 'インク飛びの「※顔回りNG」は、目立つ点だけに当てる。目立たない点は、点数にも重複の種類にも入れない。数えるか迷う点はまとめて確かめ、判定が変わるときは保留。'),
+         content.sheet[0], ('pb',)]
+    for n in range(7):
+        blk = _sec(f'手順{n} ')
+        L.append(('cat', f'手順{n} {STEP_T[n]}', n in (1, 5)))  # 写真のない手順は、次の手順と同じページに続ける(印刷の枚数を減らす)
+        L.append(('ol', LEAN_DO[n]))
+        L += [b for b in blk if b[0] == 'matrix']
+        L.append(('ul', LEAN_NOTE[n]))
+        L += [b[:9] + ('',) if b[0] == 'don' else b for b in blk if b[0] in ('don', 'cmp')]
+        if n == 2: L += _add[:1]
+        if n == 3: L += _add[1:2]
+    L += [('cat', '判定のしかた', True),
+          ('p', '決める順'),
+          ('ol', ['手順0 で PSA10 でない・照合が合わない・終わらない → 最優先で保留。',
+                 '各手順・表・重複ルールのどれかで確かな NG がある → NG。カードのめくれ、例11 ほどの欠けも NG。',
+                 'インク飛びで数えるか迷う点は、まとめて確かめる。判定が変わるなら全単価帯で保留。変わらなければ、その迷いは除く。',
+                 '軽微と見ても重複ルールで保留になる場合や、目立ち方以外の迷いが残る場合は保留。',
+                 '目立ち方だけの迷いは、同じ箇所を1か所として、単価帯ごとの厳しさの表で決める。すべて通れば OK。']),
+          ('p', '重複ルール(欠点が2つ以上あるとき)'),
+          ('ol', ['1行でも NG なら NG。', '目立たないインク飛びの点・ピクセル・微細な点かけを除いて、残りの種類を数える。', '2種類以上 → NG(場所が離れていても)。', '1種類だけ残り、微細な点かけもある → 保留。', '残りがなければ、重複による NG はない。']),
+          ('p', '記録'),
+          ('ul', ['NG と保留は、場所と理由を付箋に書き、写真を残す。', '「良品」「NG」「保留」は置き場所を分ける。'])]
+    open(os.path.join(BASE, NAME + '.html'), 'w', encoding='utf-8').write(to_html(L))
+    to_docx(L, os.path.join(BASE, NAME + '.docx'))
+    # 早見表(1枚): 細かい説明は本文に任せ、ここは表と短い箇条書きだけにする(2026年12月15日 の指示)
+    S = [('title', 'PSA10 検品 早見表(第53版案)'), ('meta', '2026年12月15日 / くわしい手順と写真は「PSA検品 業務フローマニュアル」'),
+         ('p', '単価帯ごとの厳しさ(決める順の最後に、目立ち方だけで迷うときに使う。「迷ったとき」は案)'), content.sheet[2],
+         ('p', '先に確かめる'),
+         ('ul', ['PSA10 でない・表示や柄がリストと合わない・照合を終えられない → 保留(ほかに NG があっても)',
+                 '鑑定番号 59,999,999 以下 → NG',
+                 '5万円ちょうどは「5万円以下」、50万円ちょうどは「50万円以上」',
+                 '5mm 未満の汚れに「目立たない傷1点まで」を使うかで判定が変わるときは保留']),
+         content.sheet[0],
+         ('p', '決める順'),
+         ('ol', ['手順0 で PSA10 でない・照合が合わない・終わらない → 最優先で保留。',
+                 '各手順・表・重複ルールのどれかで確かな NG がある → NG。カードのめくれ、例11 ほどの欠けも NG。',
+                 'インク飛びで数えるか迷う点は、まとめて確かめる。判定が変わるなら全単価帯で保留。変わらなければ、その迷いは除く。',
+                 '軽微と見ても重複ルールで保留になる場合や、目立ち方以外の迷いが残る場合は保留。',
+                 '目立ち方だけの迷いは、同じ箇所を1か所として、単価帯ごとの厳しさの表で決める。すべて通れば OK。']),
+         ('p', 'インク飛び: 印刷の黒点・白点はピクセルに含めず、目立つ点だけ数える。5万円超で顔回り NG になるのは、数える点だけ。数えない点は重複にも含めない。数える黒点と白点が両方あれば、別の2種類で NG。'),
+         ('p', '重複ルール(欠点が2つ以上あるとき)'),
+         ('ol', ['1行でも NG なら NG',
+                 '目立たないインク飛びの点・ピクセル・微細な点かけを除いて、残りの種類を数える',
+                 '2種類以上 → NG(場所が離れていても)',
+                 '1種類だけ残り、微細な点かけもある → 保留',
+                 '残りがなければ、重複による NG はない'])]
+    hs = to_html(S).replace('<title>PSA検品 業務フローマニュアル 第53版(案)</title>', '<title>PSA10 検品 早見表</title>').replace('</style>', ' body { font-size: 7.9pt; line-height: 1.27; } td, th { padding-top: 0.3mm !important; padding-bottom: 0.3mm !important; } table { font-size: 8.2pt; } li { margin: 0; line-height: 1.22; } h1.t, .title { font-size: 15pt !important; margin-bottom: 1mm !important; } table.matrix.compact { font-size: 7.2pt; } table.matrix.compact th, table.matrix.compact td { padding: 0.38mm 1mm; } p { margin: 0.6mm 0; } ol, ul { margin: 0.4mm 0; } table { margin: 0.8mm 0; }</style>')
     open(os.path.join(BASE, NAME.replace('PSA検品マニュアル', 'PSA検品_早見表') + '.html'), 'w', encoding='utf-8').write(hs)
     print('examples', len(EX), 'photos', sum(len(v) for v in imgs.values()), 'torikae', len(tk))
