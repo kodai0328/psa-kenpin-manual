@@ -8,7 +8,7 @@ from PIL import Image, ImageOps
 BASE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(BASE, '素材')
 FIG = os.path.join(BASE, '図')
-NAME = 'PSA検品マニュアル_第53版案_20261215'
+NAME = 'PSA検品マニュアル_第54版案_20261215'
 
 # ---------- 判定例(素材ドライブの判定別フォルダ 22個) ----------
 # (フォルダ, 判定, 価格帯, カード, 鑑定番号, メモ)
@@ -123,19 +123,19 @@ CAP = {
  '白かけ_高額_NG': 'この白かけは NG(白かけは全単価帯で NG)',
  '白かけ_複数_高額_①_NG': '下の表は白かけにだけ使う。微細な点かけだけなら、何点あっても全単価帯で OK',
  '白かけ_カド_①_NG': '角のこの白かけは NG',
- '白かけ_高額_①_ok': '銘柄の事情による個別の OK(大きさの目安には使わない)',
+ '白かけ_高額_①_ok': '銘柄の事情でこの品だけを OK とした記録。同じ銘柄でも白かけは NG。微細な点かけの見本は例15・16',
  '角_白かけ_高額_①_OK': '角のごく小さい白かけ(微細な点かけ)は OK',
  '白かけ_低額_ok_①': '点のように小さい白かけ(微細な点かけ)は OK',
  'カードめくれ_NG': 'カードのめくれは NG',
- 'ピクセル跡_ケースモヤ_①_OK': 'この例は当時 OK(ピクセルは単価帯と点数で確認。モヤは例1・4・5 と見比べ、決められなければ「判定のしかた」へ)',
+ 'ピクセル跡_ケースモヤ_①_OK': '記録は OK。ピクセルは単価帯と点数で確認。モヤは例1・4・5 と見比べ、決められなければ保留(早見表の「決める順」で判定)',
  'ケースモヤ_NG': 'このケースのモヤは NG',
  '目立つピクセル_NG': '目立つピクセルのこの例は NG(点数は単価帯ごとに確かめる)',
  '異物混入_①_NG': 'このケース内のゴミは NG',
  '異物、ケースモヤ_①_NG': '異物とモヤがあった例。下の表は異物だけに使う。モヤは例1・4・5 と見比べ、決められなければ「判定のしかた」へ',
  '白かけ_左下_&_カッティング個体_①_NG': 'カッティング(カードを切って小さくしたもの)は NG(全単価帯。白かけとは別)',
- 'インク抜け_ゴミ_①_OK': 'この点は当時 OK(ゴミか印刷か分からないときは保留)',
+ 'インク抜け_ゴミ_①_OK': '記録は OK。ゴミか印刷か見分けられなければ保留。見分けられたら該当する行で判定',
  'インク抜け①_NG': '裏面のインク抜け。モンスターボールの赤い部分にある白い点が該当箇所',
- 'ケース傷_①_磨いて落ちるからOK': 'この傷は、磨けば落ちるとの判断で当時 OK(いまは磨かず、そのままで判定)',
+ 'ケース傷_①_磨いて落ちるからOK': '記録は OK(磨けば落ちると判断)。今は磨かず、落ちそうでも現状の長さ・目立ち方・点数・単価帯で判定',
  'ケース傷_①_NG_(磨いたら落ちそうだけど今はNG)': '磨けば落ちそうでも、この例は NG(長さ・目立ち方・点数・単価帯で判定)',
  'ケース傷_①_NG': 'ケース裏面のラベルまわりにあるこの傷は NG',
  'ケース傷_NG': 'カードの真上にかかるこのケース傷は NG',
@@ -354,7 +354,7 @@ def content(imgs, tk):
     p = lambda t: B.append(('p', t)); ul = lambda l: B.append(('ul', l)); ol = lambda l: B.append(('ol', l))
     tb = lambda h, r, w=None: B.append(('table', h, r, w))
 
-    B.append(('title', 'PSA検品 業務フローマニュアル 第53版(案)'))
+    B.append(('title', 'PSA検品 業務フローマニュアル 第54版(案)'))
     B.append(('meta', '2026年12月15日 作成 / 対象: PSA10 鑑定品を検品する人'))
     p('1枚ずつ、手順0〜6 の順に見て、最後に判定します。迷いや NG が見つかっても、箇所と理由を残して最後まで見ます。'
       '照合が合わない・終わらない品は、ほかに NG があっても保留。それ以外は、確かな NG があれば NG。鑑定番号が 59,999,999 以下の品(旧PSAラベル)は NG。')
@@ -544,9 +544,13 @@ def content(imgs, tk):
                 tf, side, mains = don_imgs(d)
                 NOTE = {'白かけ_左下_&_カッティング個体_①_NG': '赤枠が、確認した箇所です(位置は 2026年12月15日 に確認済み)。この品はカッティング(カードを切って小さくしたもの)で、全単価帯で NG です。白かけとは別に記録します。写真の右の小窓は、赤枠のまわりを切り出したものです。',
                         'インク抜け①_NG': '赤枠の中の白い点が該当箇所です(位置は 2026年12月15日 に確認済み)。左上の「é」の下に見える白い点2つは、該当箇所ではありません。写真の右の小窓は、赤枠のまわりを切り出したものです。'}
-                CARD = {'ケースモヤ_NG': '参考の鑑定番号 91141564(PSA の登録名: PONCHO-WEAR. PIKACHU #230)。小さい写真は、この番号の PSA の画像です。大きい写真が同じ個体かは未確認です',
-                        '白かけ_左下_&_カッティング個体_①_NG': 'サッポロのピカチュウ 005/SM-P 鑑定番号 88260072',
-                        'かけ_NG': '大きい写真のラベルの鑑定番号は 77897164(PSA の登録名: YOKOHAMA\'S PIKACHU #283)。小さい写真は、この番号の PSA の画像です。同じフォルダには、ほかの個体(103429123、86661114 ほか)の写真もあります'}
+                # カードの欄は、全部の例で「カード名 型番 鑑定番号 番号」の形にそろえる(2026年12月15日 の指示)
+                CARD = {'ケースモヤ_NG': 'カード名・鑑定番号 不明(小さい写真は、鑑定番号 91141564 の参考画像。大きい写真と同じ品かは未確認)',
+                        'かけ_NG': 'ヨコハマのピカチュウ 283/SM-P 鑑定番号 77897164',
+                        'ケース傷_①_NG': 'お誕生日ピカチュウ 007/025 鑑定番号 69922468',
+                        'カードめくれ_NG': 'カード名 不明 192/173 SR(sm12a) 鑑定番号 不明',
+                        'ケース傷_NG': 'ナンジャモ SAR 096/071 鑑定番号 不明',
+                        'インクドNG': 'カード名・型番・鑑定番号 不明'}
                 card = CARD.get(d, card)
                 for k, (mf, note) in enumerate(mains, 1):
                     t = CAP[d]
@@ -567,7 +571,7 @@ def content(imgs, tk):
             if n == 2:
                 B.append(('pb',)); B.append(('h2', '白かけと点かけの見比べ(素材フォルダの判定)'))
                 p('どこからが白かけ(NG)で、どこまでが微細な点かけ(OK)かは、下の写真を目安にします。白かけの位置に印はありません。素材フォルダの名前は、OK の例も「白かけ」です。NG の目安は例6〜9、OK の目安は例15・16 です。例8 は当時の NG 例ですが、微細な点かけが複数あることだけでは NG にしません。例14 は銘柄の事情を含む当時の個別の判断で、大きさの目安には使いません。同じ品のほかの写真は、後ろの「資料: 過去の判定例」にあります。')
-                for jj, ttl in (('NG', '当時 NG の白かけ(例6〜9)'), ('OK', '当時 OK。微細な点かけの見本は例15・16(例14 は銘柄の事情による個別の判断で、下の表を当てた例ではない)')):
+                for jj, ttl in (('NG', '白かけ(例6〜9)'), ('OK', '微細な点かけの見本は例15・16。例14 は銘柄の事情でこの品だけを OK とした記録(同じ銘柄でも白かけは NG)')):
                     B.append(('cmp', jj, ttl, [(NEWNO[d], m, wk_img(d, f)) for d, f, m in WK if judge[d] == jj], (br(['白かけ'] if jj == 'NG' else ['点かけ']), None)))
         else:
             p('なぜ行うか: ' + WHY[7])
@@ -689,6 +693,7 @@ def content(imgs, tk):
     p('第39版(案) 2026年12月15日: 資料の最後に「追加の写真」5 枚を足した(裏面のふち・角に赤丸がある写真 4 枚と、ラベルの所に黒い線が見える写真 1 枚。判定は未確認)。判定の基準と、例1〜22 は変えていない。')
     p('第40版(案) 2026年12月15日: 手順の中の写真の見出しの下に、その種類の欠点を単価帯ごとに見た小さい表を足した(同じ欠点でも単価帯で OK・NG が変わるため)。判定の基準そのものと、例1〜22 の当時の判定は変えていない。')
     p('第41版(案) 2026年12月15日: 写真の載せ方をそろえた。手順の中の写真は1つの例を1ページに収め、左に全体、右に該当箇所のまわりを広めに拡大した写真を並べた(これまでは赤枠の中だけの拡大だった)。追加の写真の拡大も範囲を広げた。判定の基準は変えていない。')
+    p('第54版(案) 2026年12月15日: 早見表を2枚組にして、本編の1・2ページ目に入れた。')
     p('第53版(案) 2026年12月15日: 早見表で、単価帯ごとの厳しさの表をいちばん上に移した。本文と判定の基準は変えていない。')
     p('第52版(案) 2026年12月15日: 追加の写真の判定を入れた。追加2 は白かけで NG、追加5 はケース傷で NG(2026年12月15日 に確認)。追加1・3・4 は載せないことにして外した。判定の基準は変えていない。')
     p('第51版(案) 2026年12月15日: 「カッティング」の説明を直した。カッティングは、カードを切って小さくしたもののことで、裁断の荒れのことではない(第48〜50版の「裁断の荒れ」という説明は誤り)。'
@@ -820,7 +825,7 @@ def bd_html(v, e):
 
 def to_html(B):
     e = html.escape
-    o = [f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>PSA検品 業務フローマニュアル 第53版(案)</title><style>{CSS}</style></head><body>']
+    o = [f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>PSA検品 業務フローマニュアル 第54版(案)</title><style>{CSS}</style></head><body>']
     for b in B:
         k = b[0]
         if k == 'title': o.append(f'<div class="title">{e(b[1])}</div>')
@@ -845,17 +850,17 @@ def to_html(B):
         elif k == 'mk':
             _, i, j, what, c, z, bd = b
             rel = lambda f: e(relp(f))
-            o.append(f'<div class="mk{" pg" if bd else ""}"><div class="mkh"><span class="badge {j.lower()}">当時 {e(j)}</span>{e(what)}<span class="mkn">例{i}</span></div>' + bd_html(bd, e) +
+            o.append(f'<div class="mk{" pg" if bd else ""}"><div class="mkh"><span class="badge {j.lower()}">{e(j)}</span>{e(what)}<span class="mkn">例{i}</span></div>' + bd_html(bd, e) +
                      f'<div class="mki"><img src="{rel(c)}"><img src="{rel(z)}"></div></div>')
         elif k == 'don':
             _, i, j, what, bd, tf, card, side, mf, note = b
             o.append(f'<div class="don"><div class="donh">' + ''.join(f'<figure class="dth{" on" if on else ""}">' + (f'<img src="{e(relp(p_))}">' if p_ else '<div class="dno">写真なし</div>') + f'<figcaption>{e(nm)}{"(確認する面)" if on else ""}</figcaption></figure>' for nm, p_, on in tf) +
                      ''
-                     f'<div class="dhr"><div class="mkh"><span class="badge {j.lower()}">当時 {e(j)}</span>{e(what)}<span class="mkn">例{i}</span></div><div class="bdn">{e(card)}</div>' + bd_html(bd, e) + '</div></div>'
+                     f'<div class="dhr"><div class="mkh"><span class="badge {j.lower()}">{e(j)}</span>{e(what)}<span class="mkn">例{i}</span></div><div class="bdn">{e(card)}</div>' + bd_html(bd, e) + '</div></div>'
                      f'<img class="dmain" src="{e(relp(mf))}"><div class="bdn">{e(note)}</div></div>')
         elif k == 'cmp':
             _, jj, ttl, items, bd, *pg = b
-            o.append(f'<div class="cmp{" pg" if pg else ""}"><div class="mkh"><span class="badge {dict(OK="ok", NG="ng").get(jj, "hold")}">{"当時 " if pg else ""}{jj}</span>{e(ttl)}</div>' + bd_html(bd, e) + f'<div class="cmpi n{len(items)}">' + ''.join(
+            o.append(f'<div class="cmp{" pg" if pg else ""}"><div class="mkh"><span class="badge {dict(OK="ok", NG="ng").get(jj, "hold")}">{jj}</span>{e(ttl)}</div>' + bd_html(bd, e) + f'<div class="cmpi n{len(items)}">' + ''.join(
                 f'<figure><img src="{e(relp(f))}"><figcaption>{e(((i if isinstance(i, str) else "例" + str(i)) + " " + m).strip())}</figcaption></figure>' for i, m, f in items) + '</div></div>')
         elif k == 'flow':
             o.append('<div class="flow">' + ''.join(
@@ -874,7 +879,7 @@ def to_html(B):
             long = ' long' if len(ims) > 6 else ''
             many = ' many' if len(ims) > 6 else ''
             per = 3 if len(ims) > 6 else 2
-            fig = lambda f, c: f'<figure class="{"mk" if "赤枠" in c else ""}"><img src="{e(relp(f))}"><figcaption>例{i}(当時 {e(j)}) {e(c)}</figcaption></figure>'
+            fig = lambda f, c: f'<figure class="{"mk" if "赤枠" in c else ""}"><img src="{e(relp(f))}"><figcaption>例{i}({e(j)}) {e(c)}</figcaption></figure>'
             rows = ['<div class="irow">' + ''.join(fig(f, c) for f, c in ims[q:q + per]) + '</div>' for q in range(0, len(ims), per)]
             o.append(f'<div class="ex long"><div class="imgs{many}"><div class="exk"><div class="exh"><span class="badge {j.lower()}">{e(j)}</span>例{i}</div>'
                      f'<div class="exmemo">{e(memo)}</div>'
@@ -964,7 +969,7 @@ def to_docx(B, path):
             _, i, j, what, bd, tf, card, side, mf, note = b
             doc.add_page_break()
             pp = doc.add_paragraph(); pp.paragraph_format.keep_with_next = True
-            run(pp, '当時 ' + j, 11.5, True, (0x1a, 0x7f, 0x37) if j == 'OK' else (0xc6, 0x28, 0x28)); run(pp, f'  {what}', 11.5, True); run(pp, f'  例{i}', 8.5, color=(0x55, 0x55, 0x55))
+            run(pp, j, 11.5, True, (0x1a, 0x7f, 0x37) if j == 'OK' else (0xc6, 0x28, 0x28)); run(pp, f'  {what}', 11.5, True); run(pp, f'  例{i}', 8.5, color=(0x55, 0x55, 0x55))
             pp = doc.add_paragraph()
             for nm, p_, on in tf:
                 if p_: pp.add_run().add_picture(p_, width=Mm(20))
@@ -977,7 +982,7 @@ def to_docx(B, path):
             _, jj, ttl, items, bd, *pg = b
             if pg: doc.add_page_break()
             pp = doc.add_paragraph(); pp.paragraph_format.keep_with_next = True
-            run(pp, ('当時 ' if pg else '') + jj, 11.5, True, (0x1a, 0x7f, 0x37) if jj == 'OK' else (0xc6, 0x28, 0x28) if jj == 'NG' else (0x55, 0x55, 0x55)); run(pp, '  ' + ttl, 11.5, True); bd_docx(bd)
+            run(pp, jj, 11.5, True, (0x1a, 0x7f, 0x37) if jj == 'OK' else (0xc6, 0x28, 0x28) if jj == 'NG' else (0x55, 0x55, 0x55)); run(pp, '  ' + ttl, 11.5, True); bd_docx(bd)
             t = doc.add_table(rows=0, cols=2); t.autofit = False
             for s0 in range(0, len(items), 2):
                 cells = t.add_row().cells
@@ -1008,7 +1013,7 @@ def to_docx(B, path):
                     cells[i].width = Mm(180 / n)
                     par = cells[i].paragraphs[0]
                     par.add_run().add_picture(f, width=Mm(180 / n - 3))
-                    run(cells[i].add_paragraph(), f'例{b[1]}(当時 {j}) {c}', 7, color=(0x55, 0x55, 0x55))
+                    run(cells[i].add_paragraph(), f'例{b[1]}({j}) {c}', 7, color=(0x55, 0x55, 0x55))
             doc.add_paragraph()
     doc.save(path)
 
@@ -1073,11 +1078,34 @@ if __name__ == '__main__':
         elif cur: sec[cur].append(b)
     def _sec(prefix): return next((v for k_, v in sec.items() if k_.startswith(prefix)), [])
     _add = [b for b in _sec('資料: 追加の写真') if b[0] == 'cmp']  # 社内向けだけ。追加2(白かけ)は手順2、追加5(ケース傷)は手順3 に入れる
-    L = [B[0], B[1], ('p', '1枚ずつ、手順0〜6 の順に見て、最後に判定します。NG や迷いが見つかっても、場所と理由を残して最後まで見ます。'), B[4], ('pb',),
-         ('h1', '判定の基準'),
+    # 早見表(2枚組): 1枚目に厳しさの表と基準の表、2枚目に決める順と重複ルール。本編の1・2ページ目にも入れる(2026年12月15日 の指示)
+    S = [('title', 'PSA10 検品 早見表(第54版案)'), ('meta', '2026年12月15日 / くわしい手順と写真は「PSA検品 業務フローマニュアル」'),
          ('p', '単価帯ごとの厳しさ(決める順の最後に、目立ち方だけで迷うときに使う。「迷ったとき」は案)'), content.sheet[2],
-         ('p', 'インク飛びの「※顔回りNG」は、目立つ点だけに当てる。目立たない点は、点数にも重複の種類にも入れない。数えるか迷う点はまとめて確かめ、判定が変わるときは保留。'),
-         content.sheet[0], ('pb',)]
+         ('p', '※インク飛びは目立つ点だけを数え、顔回り NG・重複の対象にする。数えるか迷う点はまとめて確かめ、判定が変わるなら保留(2ページ「決める順」)。'),
+         content.sheet[0],
+         ('pb',),
+         ('h1', '先に確かめること・決める順・重複ルール(早見表 2枚目)'),
+         ('p', '先に確かめる'),
+         ('ul', ['PSA10 でない・表示や柄がリストと合わない・照合を終えられない → 保留(ほかに NG があっても)',
+                 '鑑定番号 59,999,999 以下 → NG',
+                 '5万円ちょうどは「5万円以下」、50万円ちょうどは「50万円以上」',
+                 '5mm 未満の汚れに「目立たない傷1点まで」を使うかで判定が変わるときは保留']),
+         ('p', '決める順'),
+         ('ol', ['手順0 で PSA10 でない・照合が合わない・終わらない → 最優先で保留。',
+                 '各手順・表・重複ルールのどれかで確かな NG がある → NG。カードのめくれ、例11 ほどの欠けも NG。',
+                 'インク飛びで数えるか迷う点は、まとめて確かめる。判定が変わるなら全単価帯で保留。変わらなければ、その迷いは除く。',
+                 '軽微と見ても重複ルールで保留になる場合や、目立ち方以外の迷いが残る場合は保留。',
+                 '目立ち方だけの迷いは、同じ箇所を1か所として、単価帯ごとの厳しさの表で決める。すべて通れば OK。']),
+         ('p', 'インク飛び: 印刷の黒点・白点はピクセルに含めず、目立つ点だけ数える。5万円超で顔回り NG になるのは、数える点だけ。数えない点は重複にも含めない。数える黒点と白点が両方あれば、別の2種類で NG。'),
+         ('p', '重複ルール(欠点が2つ以上あるとき)'),
+         ('ol', ['1行でも NG なら NG',
+                 '目立たないインク飛びの点・ピクセル・微細な点かけを除いて、残りの種類を数える',
+                 '2種類以上 → NG(場所が離れていても)',
+                 '1種類だけ残り、微細な点かけもある → 保留',
+                 '残りがなければ、重複による NG はない'])]
+    L = S + [('pb',), ('title', 'PSA検品 業務フローマニュアル'), B[1],
+             ('p', '1枚ずつ、手順0〜6 の順に見て、最後に判定します。NG や迷いが見つかっても、場所と理由を残して最後まで見ます。基準の表と決める順は、1・2ページ目の早見表にあります。'),
+             ('p', '例1〜22 の OK・NG は、写真の品の判定の記録です。検品中の品は、各手順と早見表の「決める順」で判定します。'), B[4], ('pb',)]
     for n in range(7):
         blk = _sec(f'手順{n} ')
         L.append(('cat', f'手順{n} {STEP_T[n]}', n in (1, 5)))  # 写真のない手順は、次の手順と同じページに続ける(印刷の枚数を減らす)
@@ -1098,30 +1126,13 @@ if __name__ == '__main__':
           ('ol', ['1行でも NG なら NG。', '目立たないインク飛びの点・ピクセル・微細な点かけを除いて、残りの種類を数える。', '2種類以上 → NG(場所が離れていても)。', '1種類だけ残り、微細な点かけもある → 保留。', '残りがなければ、重複による NG はない。']),
           ('p', '記録'),
           ('ul', ['NG と保留は、場所と理由を付箋に書き、写真を残す。', '「良品」「NG」「保留」は置き場所を分ける。'])]
+    def _nt(v):
+        if isinstance(v, str): return v.replace('当時は', '').replace('当時 ', '').replace('当時', '')
+        if isinstance(v, (list, tuple)): return type(v)(_nt(t) for t in v)
+        return v
+    L = [_nt(b) for b in L]
     open(os.path.join(BASE, NAME + '.html'), 'w', encoding='utf-8').write(to_html(L))
     to_docx(L, os.path.join(BASE, NAME + '.docx'))
-    # 早見表(1枚): 細かい説明は本文に任せ、ここは表と短い箇条書きだけにする(2026年12月15日 の指示)
-    S = [('title', 'PSA10 検品 早見表(第53版案)'), ('meta', '2026年12月15日 / くわしい手順と写真は「PSA検品 業務フローマニュアル」'),
-         ('p', '単価帯ごとの厳しさ(決める順の最後に、目立ち方だけで迷うときに使う。「迷ったとき」は案)'), content.sheet[2],
-         ('p', '先に確かめる'),
-         ('ul', ['PSA10 でない・表示や柄がリストと合わない・照合を終えられない → 保留(ほかに NG があっても)',
-                 '鑑定番号 59,999,999 以下 → NG',
-                 '5万円ちょうどは「5万円以下」、50万円ちょうどは「50万円以上」',
-                 '5mm 未満の汚れに「目立たない傷1点まで」を使うかで判定が変わるときは保留']),
-         content.sheet[0],
-         ('p', '決める順'),
-         ('ol', ['手順0 で PSA10 でない・照合が合わない・終わらない → 最優先で保留。',
-                 '各手順・表・重複ルールのどれかで確かな NG がある → NG。カードのめくれ、例11 ほどの欠けも NG。',
-                 'インク飛びで数えるか迷う点は、まとめて確かめる。判定が変わるなら全単価帯で保留。変わらなければ、その迷いは除く。',
-                 '軽微と見ても重複ルールで保留になる場合や、目立ち方以外の迷いが残る場合は保留。',
-                 '目立ち方だけの迷いは、同じ箇所を1か所として、単価帯ごとの厳しさの表で決める。すべて通れば OK。']),
-         ('p', 'インク飛び: 印刷の黒点・白点はピクセルに含めず、目立つ点だけ数える。5万円超で顔回り NG になるのは、数える点だけ。数えない点は重複にも含めない。数える黒点と白点が両方あれば、別の2種類で NG。'),
-         ('p', '重複ルール(欠点が2つ以上あるとき)'),
-         ('ol', ['1行でも NG なら NG',
-                 '目立たないインク飛びの点・ピクセル・微細な点かけを除いて、残りの種類を数える',
-                 '2種類以上 → NG(場所が離れていても)',
-                 '1種類だけ残り、微細な点かけもある → 保留',
-                 '残りがなければ、重複による NG はない'])]
-    hs = to_html(S).replace('<title>PSA検品 業務フローマニュアル 第53版(案)</title>', '<title>PSA10 検品 早見表</title>').replace('</style>', ' body { font-size: 7.9pt; line-height: 1.27; } td, th { padding-top: 0.3mm !important; padding-bottom: 0.3mm !important; } table { font-size: 8.2pt; } li { margin: 0; line-height: 1.22; } h1.t, .title { font-size: 15pt !important; margin-bottom: 1mm !important; } table.matrix.compact { font-size: 7.2pt; } table.matrix.compact th, table.matrix.compact td { padding: 0.38mm 1mm; } p { margin: 0.6mm 0; } ol, ul { margin: 0.4mm 0; } table { margin: 0.8mm 0; }</style>')
+    hs = to_html(S).replace('<title>PSA検品 業務フローマニュアル 第54版(案)</title>', '<title>PSA10 検品 早見表</title>')
     open(os.path.join(BASE, NAME.replace('PSA検品マニュアル', 'PSA検品_早見表') + '.html'), 'w', encoding='utf-8').write(hs)
     print('examples', len(EX), 'photos', sum(len(v) for v in imgs.values()), 'torikae', len(tk))
