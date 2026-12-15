@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>傷の位置を丸で教える</title>
+<meta name="claude:search" content="カードの写真が1枚ずつ出て、傷のある場所に指で丸を描いて答える画面。描いた丸の位置が保存され、検品マニュアルの赤枠に使われる。写真に印を付けるアノテーション、丸つけの道具。">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>
+*{box-sizing:border-box} html,body{margin:0;height:100%;background:#16181b;color:#eee;font-family:-apple-system,"Hiragino Sans",sans-serif;overscroll-behavior:none}
+#app{display:flex;flex-direction:column;height:100dvh}
+header{padding:8px 12px 4px} #ttl{font-size:15px;font-weight:600} #cnt{float:right;font-size:13px;color:#9aa}
+#hint{font-size:12px;color:#9aa;margin-top:2px} #q{font-size:14px;margin-top:4px;line-height:1.4}
+#stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px}
+#wrap{position:relative;line-height:0} #pic{display:block;max-width:100%;user-select:none;-webkit-user-select:none;pointer-events:none}
+#cv{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+footer{display:flex;gap:6px;padding:6px 8px calc(8px + env(safe-area-inset-bottom))}
+button{flex:1;font-size:14px;padding:12px 4px;border-radius:10px;border:1px solid #444;background:#2a2d31;color:#eee}
+button.pri{background:#c62828;border-color:#c62828;font-weight:600} button:disabled{opacity:.35}
+#st{font-size:11px;color:#9aa;text-align:center;height:14px}
+#done{display:none;padding:24px;line-height:1.7} textarea{width:100%;height:40vh;background:#111;color:#ddd;border:1px solid #444;border-radius:8px;font-size:11px}
+</style></head><body>
+<div id="app">
+<header><span id="cnt"></span><div id="ttl"></div><div id="hint"></div><div id="q"></div></header>
+<div id="stage"><div id="wrap"><img id="pic" alt=""><canvas id="cv"></canvas></div></div>
+<div id="st"></div>
+<footer>
+<button id="back">戻る</button><button id="undo">消す</button><button id="ok" style="display:none">合ってる</button><button id="none">分からない</button><button id="next" class="pri">次へ</button>
+</footer>
+<div id="done"><p id="dmsg"></p><button id="copy" style="flex:none;padding:10px 16px">結果をコピー</button><p></p><textarea id="res" readonly></textarea><p><button id="again" style="flex:none;padding:10px 16px">最初から見直す</button></p></div>
+</div>
+<script>
+const ITEMS = /*ITEMS*/[];
+const $ = id => document.getElementById(id);
+const ans = {}; let i = 0, strokes = [], cur = null, db = null;
+try { Object.assign(ans, JSON.parse(localStorage.getItem('marks') || '{}')); } catch (e) {}
+if (window.claude && claude.use) claude.use('db').then(d => { db = d; if (d) ITEMS.forEach(it => d.doc('marks/' + it.id).get().then(s => { if (s.exists && !ans[it.id]) { ans[it.id] = s.data(); if (ITEMS[i] && ITEMS[i].id === it.id) show(); } }).catch(() => {})); }).catch(() => {});
+const cv = $('cv'), cx = cv.getContext('2d'), pic = $('pic');
+function fit() {
+  const it = ITEMS[i]; if (!it) return; const st = $('stage'), mw = st.clientWidth - 8, mh = st.clientHeight - 8;
+  const k = Math.min(mw / it.w, mh / it.h); pic.style.width = Math.floor(it.w * k) + 'px'; pic.style.height = Math.floor(it.h * k) + 'px';
+  cv.width = Math.floor(it.w * k) * 2; cv.height = Math.floor(it.h * k) * 2; draw();
+}
+function draw() {
+  const it = ITEMS[i], W = cv.width, H = cv.height; cx.clearRect(0, 0, W, H);
+  if (it.box) { cx.setLineDash([14, 10]); cx.strokeStyle = '#3aa0ff'; cx.lineWidth = 5; cx.strokeRect(it.box[0] / 100 * W, it.box[1] / 100 * H, (it.box[2] - it.box[0]) / 100 * W, (it.box[3] - it.box[1]) / 100 * H); cx.setLineDash([]); }
+  cx.strokeStyle = '#ff2a2a'; cx.lineWidth = 7; cx.lineJoin = cx.lineCap = 'round';
+  for (const s of strokes.concat(cur ? [cur] : [])) { cx.beginPath(); s.forEach((p, k) => k ? cx.lineTo(p[0] / 100 * W, p[1] / 100 * H) : cx.moveTo(p[0] / 100 * W, p[1] / 100 * H)); cx.stroke(); }
+}
+function pt(e) { const r = cv.getBoundingClientRect(); return [Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)), Math.max(0, Math.min(100, (e.clientY - r.top) / r.height * 100))]; }
+cv.addEventListener('pointerdown', e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); cur = [pt(e)]; draw(); });
+cv.addEventListener('pointermove', e => { if (cur) { cur.push(pt(e)); draw(); } });
+const end = () => { if (cur) { if (cur.length > 1) strokes.push(cur.filter((p, k) => k % 2 === 0 || k === cur.length - 1).map(p => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10])); cur = null; draw(); } };
+cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+function show() {
+  const it = ITEMS[i]; if (!it) return finish();
+  $('done').style.display = 'none'; $('stage').style.display = ''; document.querySelector('footer').style.display = ''; document.querySelector('header').style.display = '';
+  $('ttl').textContent = it.title; $('hint').textContent = it.hint; $('q').textContent = it.q; $('cnt').textContent = (i + 1) + ' / ' + ITEMS.length;
+  $('ok').style.display = it.box ? '' : 'none'; $('back').disabled = i === 0;
+  const a = ans[it.id]; strokes = a && a.strokes ? JSON.parse(a.strokes) : [];
+  $('st').textContent = a ? '回答済み: ' + ({mark: '丸を描いた', ok: '合ってる', none: '分からない'}[a.status] || '') : '';
+  pic.onload = fit; pic.src = it.img; if (pic.complete) fit();
+}
+function boxes() { return strokes.map(s => { const xs = s.map(p => p[0]), ys = s.map(p => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)].map(v => Math.round(v * 10) / 10); }); }
+function save(status) {
+  const it = ITEMS[i]; const a = {status, boxes: JSON.stringify(status === 'mark' ? boxes() : []), strokes: JSON.stringify(status === 'mark' ? strokes : []), title: it.title, at: new Date().toISOString()};
+  ans[it.id] = a; try { localStorage.setItem('marks', JSON.stringify(ans)); } catch (e) {}
+  if (db) db.doc('marks/' + it.id).set(a).catch(() => { $('st').textContent = '保存に失敗しました(最後に「結果をコピー」を使ってください)'; });
+  i++; show();
+}
+$('next').onclick = () => { if (strokes.length) save('mark'); else if (ans[ITEMS[i].id]) { i++; show(); } else $('st').textContent = '丸を描くか、「分からない」を押してください'; };
+$('none').onclick = () => save('none'); $('ok').onclick = () => save('ok');
+$('undo').onclick = () => { strokes.pop(); draw(); }; $('back').onclick = () => { if (i > 0) { i--; show(); } };
+function finish() {
+  $('stage').style.display = 'none'; document.querySelector('footer').style.display = 'none'; document.querySelector('header').style.display = 'none'; $('st').textContent = '';
+  const n = ITEMS.filter(it => ans[it.id]).length; $('done').style.display = 'block';
+  $('dmsg').textContent = ITEMS.length ? '終わりです(' + n + ' / ' + ITEMS.length + ' 枚に回答)。' + (db ? '結果は保存されました。このまま閉じて大丈夫です。' : '下の「結果をコピー」を押して、AI に貼り付けてください。') : '確認する写真はありません。';
+  const out = {}; ITEMS.forEach(it => { const a = ans[it.id]; if (a) out[it.id] = {status: a.status, boxes: JSON.parse(a.boxes)}; }); $('res').value = JSON.stringify(out);
+}
+$('copy').onclick = () => { navigator.clipboard.writeText($('res').value).then(() => { $('copy').textContent = 'コピーしました'; }).catch(() => { $('res').select(); }); };
+$('again').onclick = () => { i = 0; show(); };
+window.addEventListener('resize', fit);
+const first = ITEMS.findIndex(it => !ans[it.id]); i = first < 0 ? 0 : first; show();
+</script></body></html>

@@ -1,0 +1,7 @@
+図/
+private_ext.py
+__pycache__/
+*.html
+*.docx
+.DS_Store
+!指示ツール/template.html
