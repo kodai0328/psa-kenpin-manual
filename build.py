@@ -8,7 +8,7 @@ from PIL import Image, ImageOps
 BASE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(BASE, '素材')
 FIG = os.path.join(BASE, '図')
-NAME = 'PSA検品マニュアル_第63版案_20261215'
+NAME = 'PSA検品マニュアル_20261215'  # 版の番号は名前に出さない(2026年12月15日 の指示。しばらく編集しないため)。中身は第63版
 
 # ---------- 判定例(素材ドライブの判定別フォルダ 22個) ----------
 # (フォルダ, 判定, 価格帯, カード, 鑑定番号, メモ)
@@ -369,7 +369,7 @@ def content(imgs, tk):
     p = lambda t: B.append(('p', t)); ul = lambda l: B.append(('ul', l)); ol = lambda l: B.append(('ol', l))
     tb = lambda h, r, w=None: B.append(('table', h, r, w))
 
-    B.append(('title', 'PSA検品 業務フローマニュアル 第63版(案)'))
+    B.append(('title', 'PSA最強パッション検品マニュアル'))
     B.append(('meta', '2026年12月15日 作成 / 対象: PSA10 鑑定品を検品する人'))
     p('1枚ずつ、手順0〜6 の順に見て、最後に判定します。迷いや NG が見つかっても、箇所と理由を残して最後まで見ます。'
       '照合が合わない・終わらない品は、ほかに NG があっても保留。それ以外は、確かな NG があれば NG。鑑定番号が 59,999,999 以下の品(旧PSAラベル)は NG。')
@@ -860,7 +860,7 @@ def bd_html(v, e):
 
 def to_html(B):
     e = html.escape
-    o = [f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>PSA検品 業務フローマニュアル 第63版(案)</title><style>{CSS}</style></head><body>']
+    o = [f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>PSA最強パッション検品マニュアル</title><style>{CSS}</style></head><body>']
     for b in B:
         k = b[0]
         if k == 'title': o.append(f'<div class="title">{e(b[1])}</div>')
@@ -1117,7 +1117,7 @@ if __name__ == '__main__':
     def _sec(prefix): return next((v for k_, v in sec.items() if k_.startswith(prefix)), [])
     _add = [b for b in _sec('資料: 追加の写真') if b[0] == 'cmp']  # 社内向けだけ。追加2(白かけ)は手順2、追加5(ケース傷)は手順3 に入れる
     # 早見表(2枚組): 1枚目に厳しさの表と基準の表、2枚目に決める順と重複ルール。本編の1・2ページ目にも入れる(2026年12月15日 の指示)
-    S = [('title', 'PSA10 検品 早見表(第63版案)'), ('meta', '2026年12月15日 / くわしい手順と写真は「PSA検品 業務フローマニュアル」'),
+    S = [('title', 'PSA10 検品 早見表'), ('meta', '2026年12月15日 / くわしい手順と写真は「PSA最強パッション検品マニュアル」'),
          ('p', '単価帯ごとの厳しさ(決める順の最後に、目立ち方だけで迷うときに使う。「迷ったとき」は案)'), content.sheet[2],
          ('p', '※インク飛びは目立つ点だけを数え、顔回り NG・重複の対象にする。数えるか迷う点はまとめて確かめ、判定が変わるなら保留。'),
          content.sheet[0],
@@ -1142,7 +1142,7 @@ if __name__ == '__main__':
                  '1種類だけ残り、微細な点かけもある → 保留',
                  '残りがなければ、重複による NG はない'])]
     # 本編の先頭は、早見表の1枚目だけ(2枚目は本編に入れない。2026年12月15日 の訂正)。文章のページ(流れ図・各手順・判定のしかた)は残す
-    L = S[:S.index(('pb',))] + [('pb',), ('title', 'PSA検品 業務フローマニュアル'), B[1],
+    L = S[:S.index(('pb',))] + [('pb',), ('title', 'PSA最強パッション検品マニュアル'), B[1],
              ('p', '1枚ずつ、手順0〜6 の順に見て、最後に判定します。NG や迷いが見つかっても、場所と理由を残して最後まで見ます。基準の表は1ページ目、決める順は最後の「判定のしかた」にあります。'),
              ('p', '例1〜22 の OK・NG は、写真の品の判定の記録です。検品中の品は、各手順と「判定のしかた」の決める順で判定します。'), B[4], ('pb',)]
     for n in range(7):
@@ -1173,6 +1173,6 @@ if __name__ == '__main__':
     L = [_nt(b) for b in L]
     open(os.path.join(BASE, NAME + '.html'), 'w', encoding='utf-8').write(to_html(L))
     to_docx(L, os.path.join(BASE, NAME + '.docx'))
-    hs = to_html(S).replace('<title>PSA検品 業務フローマニュアル 第63版(案)</title>', '<title>PSA10 検品 早見表</title>')
+    hs = to_html(S).replace('<title>PSA最強パッション検品マニュアル</title>', '<title>PSA10 検品 早見表</title>')
     open(os.path.join(BASE, NAME.replace('PSA検品マニュアル', 'PSA検品_早見表') + '.html'), 'w', encoding='utf-8').write(hs)
     print('examples', len(EX), 'photos', sum(len(v) for v in imgs.values()), 'torikae', len(tk))
